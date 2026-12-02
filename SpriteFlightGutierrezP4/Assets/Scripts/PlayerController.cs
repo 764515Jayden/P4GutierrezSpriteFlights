@@ -16,6 +16,9 @@ public class PlayerController : MonoBehaviour
     private Button restartButton;
     public float maxspeed = 5f;
     public GameObject BoosterFlame;
+    public GameObject borderParent;
+    public InputAction moveForward;
+    public InputAction lookPosition;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -67,6 +70,7 @@ public class PlayerController : MonoBehaviour
         Destroy(gameObject);
         Instantiate(ExplosionEffect, transform.position, transform.rotation);
         restartButton.style.display = DisplayStyle.Flex;
+        borderParent.SetActive(false);
     }
 
     void ReloadScene() {
